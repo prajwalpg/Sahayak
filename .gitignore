@@ -1,0 +1,69 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+.pytest_cache/
+.cache/
+coverage.xml
+.coverage
+
+# Virtual environments
+env/
+venv/
+ENV/
+venv.bak/
+.venv/
+
+# Environment variables file
+.env
+.env.*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Project-specific temp/uploads/generated outputs
+temp/
+uploads/
+static/audio/generated/
+static/images/generated/
+
+# Python bytecode
+*.pyc
+
+# Local reports and summaries (keep locally, don't push)
+ADVANCED_FEATURES_COMPLETE.md
+FINAL_IMPLEMENTATION_REPORT.md
+IMPLEMENTATION_SUMMARY.md
+system_requirements_analysis.md

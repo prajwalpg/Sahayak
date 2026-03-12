@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak - AI Teaching Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Sahayak AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#content-generation">Content Generation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#worksheet-creator">Worksheet Creator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#knowledge-base">Knowledge Base</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#visual-aids">Visual Aids</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Hero Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 mb-3">Welcome to Sahayak AI</h1>
+                <p class="lead">Empowering teachers in multi-grade classrooms with AI-powered tools</p>
+                <p class="text-muted">Generate local content, create differentiated materials, and get instant explanations in your language</p>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-book-open fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Hyper-Local Content</h5>
+                        <p class="card-text">Generate culturally relevant stories and explanations in your local language</p>
+                        <button class="btn btn-primary" onclick="showContentGeneration()">Try Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-file-alt fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Smart Worksheets</h5>
+                        <p class="card-text">Upload textbook pages and get differentiated worksheets for multiple grades</p>
+                        <button class="btn btn-success" onclick="showWorksheetCreator()">Upload Image</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-question-circle fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">Instant Answers</h5>
+                        <p class="card-text">Get simple explanations with analogies for any student question</p>
+                        <button class="btn btn-info" onclick="showKnowledgeBase()">Ask Question</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-paint-brush fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Visual Aids</h5>
+                        <p class="card-text">Generate simple drawings and charts for blackboard teaching</p>
+                        <button class="btn btn-warning" onclick="showVisualAids()">Create Visual</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Advanced Features Row -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-microphone fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Audio Features</h5>
+                        <p class="card-text">Text-to-speech and reading assessment tools</p>
+                        <button class="btn btn-primary" onclick="showAudioFeatures()">Audio Tools</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-gamepad fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Educational Games</h5>
+                        <p class="card-text">Interactive learning games and quizzes</p>
+                        <button class="btn btn-success" onclick="showEducationalGames()">Play Games</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-alt fa-3x text-danger mb-3"></i>
+                        <h5 class="card-title">Lesson Planner</h5>
+                        <p class="card-text">Comprehensive lesson plans for multi-grade classrooms</p>
+                        <button class="btn btn-danger" onclick="showLessonPlanner()">Plan Lessons</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Generation Section -->
+        <div id="content-generation" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-book-open me-2"></i>Generate Hyper-Local Content</h4>
+                </div>
+                <div class="card-body">
+                    <form id="contentForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="contentPrompt" class="form-label">Content Request</label>
+                                    <textarea class="form-control" id="contentPrompt" rows="3" 
+                                        placeholder="e.g., Create a story in Marathi about farmers to explain different soil types"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contentLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="contentLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="gradeLevel" class="form-label">Grade Levels</label>
+                                    <select class="form-select" id="gradeLevel" multiple>
+                                        <option value="1">Grade 1</option>
+                                        <option value="2">Grade 2</option>
+                                        <option value="3">Grade 3</option>
+                                        <option value="4">Grade 4</option>
+                                        <option value="5">Grade 5</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <select class="form-select" id="subject">
+                                        <option value="">Select Subject</option>
+                                        <option value="science">Science</option>
+                                        <option value="mathematics">Mathematics</option>
+                                        <option value="social_studies">Social Studies</option>
+                                        <option value="language">Language</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-magic me-2"></i>Generate Content
+                        </button>
+                    </form>
+                    <div id="contentResult" class="mt-4" style="display: none;">
+                        <h5>Generated Content:</h5>
+                        <div class="alert alert-success" id="generatedContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worksheet Creator Section -->
+        <div id="worksheet-creator" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-file-alt me-2"></i>Smart Worksheet Creator</h4>
+                </div>
+                <div class="card-body">
+                    <form id="worksheetForm" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="textbookImage" class="form-label">Upload Textbook Page</label>
+                                    <input type="file" class="form-control" id="textbookImage" accept="image/*" required>
+                                    <div class="form-text">Upload JPG, PNG, or PDF image of textbook page</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="worksheetLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="worksheetLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="targetGrades" class="form-label">Target Grade Levels</label>
+                                    <select class="form-select" id="targetGrades" multiple>
+                                        <option value="1">Grade 1</option>
+                                        <option value="2">Grade 2</option>
+                                        <option value="3">Grade 3</option>
+                                        <option value="4">Grade 4</option>
+                                        <option value="5">Grade 5</option>
+                                        <option value="6">Grade 6</option>
+                                        <option value="7">Grade 7</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="difficultyLevels" class="form-label">Difficulty Levels</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="easy" id="diffEasy" checked>
+                                        <label class="form-check-label" for="diffEasy">Easy</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="medium" id="diffMedium" checked>
+                                        <label class="form-check-label" for="diffMedium">Medium</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="hard" id="diffHard">
+                                        <label class="form-check-label" for="diffHard">Hard</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-upload me-2"></i>Analyze & Generate Worksheets
+                        </button>
+                    </form>
+                    <div id="worksheetResult" class="mt-4" style="display: none;">
+                        <h5>Analysis Results:</h5>
+                        <div id="analysisInfo" class="alert alert-info"></div>
+                        <h5>Generated Worksheets:</h5>
+                        <div id="worksheetList" class="row"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knowledge Base Section -->
+        <div id="knowledge-base" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-question-circle me-2"></i>AI Knowledge Base</h4>
+                </div>
+                <div class="card-body">
+                    <form id="knowledgeForm">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label for="studentQuestion" class="form-label">Student Question</label>
+                                    <input type="text" class="form-control" id="studentQuestion"
+                                        placeholder="e.g., Why is the sky blue? How do plants breathe?">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="questionLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="questionLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentGrade" class="form-label">Student Grade Level</label>
+                                    <select class="form-select" id="studentGrade">
+                                        <option value="1">Grade 1</option>
+                                        <option value="2">Grade 2</option>
+                                        <option value="3">Grade 3</option>
+                                        <option value="4" selected>Grade 4</option>
+                                        <option value="5">Grade 5</option>
+                                        <option value="6">Grade 6</option>
+                                        <option value="7">Grade 7</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="questionSubject" class="form-label">Subject (Optional)</label>
+                                    <select class="form-select" id="questionSubject">
+                                        <option value="">Any Subject</option>
+                                        <option value="science">Science</option>
+                                        <option value="mathematics">Mathematics</option>
+                                        <option value="social_studies">Social Studies</option>
+                                        <option value="language">Language</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeAnalogies" checked>
+                                <label class="form-check-label" for="includeAnalogies">
+                                    Include analogies and examples
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-info">
+                            <i class="fas fa-search me-2"></i>Get Answer
+                        </button>
+                    </form>
+                    <div id="knowledgeResult" class="mt-4" style="display: none;">
+                        <div class="alert alert-success">
+                            <h6>Answer:</h6>
+                            <p id="answerText"></p>
+                            <div id="analogiesSection" style="display: none;">
+                                <h6>Analogies & Examples:</h6>
+                                <ul id="analogiesList"></ul>
+                            </div>
+                            <div id="relatedTopics" style="display: none;">
+                                <h6>Related Topics:</h6>
+                                <div id="topicsList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="visual-aids" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-paint-brush me-2"></i>Visual Aid Generator</h4>
+                </div>
+                <div class="card-body">
+                    <form id="visualForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="visualDescription" class="form-label">Description</label>
+                                    <textarea class="form-control" id="visualDescription" rows="3"
+                                        placeholder="e.g., water cycle diagram, plant parts, number line"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="visualType" class="form-label">Type</label>
+                                    <select class="form-select" id="visualType">
+                                        <option value="diagram">Diagram</option>
+                                        <option value="chart">Chart</option>
+                                        <option value="flowchart">Flowchart</option>
+                                        <option value="drawing">Drawing</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="visualStyle" class="form-label">Style</label>
+                                    <select class="form-select" id="visualStyle">
+                                        <option value="blackboard">Blackboard Style</option>
+                                        <option value="simple">Simple</option>
+                                        <option value="detailed">Detailed</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="visualLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="visualLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-magic me-2"></i>Generate Visual Aid
+                        </button>
+                    </form>
+                    <div id="visualResult" class="mt-4" style="display: none;">
+                        <h5>Generated Visual Aid:</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div id="visualImage"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-info">
+                                    <h6>Drawing Instructions:</h6>
+                                    <p id="visualInstructions"></p>
+                                    <h6>Materials Needed:</h6>
+                                    <ul id="visualMaterials"></ul>
+                                    <h6>Step-by-Step:</h6>
+                                    <ol id="visualSteps"></ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Features Section -->
+        <div id="audio-features" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-microphone me-2"></i>Audio Features</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Text-to-Speech</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="ttsForm">
+                                        <div class="mb-3">
+                                            <label for="ttsText" class="form-label">Text to Convert</label>
+                                            <textarea class="form-control" id="ttsText" rows="3"
+                                                placeholder="Enter text to convert to speech"></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="ttsLanguage" class="form-label">Language</label>
+                                            <select class="form-select" id="ttsLanguage">
+                                                <option value="en">English</option>
+                                                <option value="hi">Hindi</option>
+                                                <option value="mr">Marathi</option>
+                                                <option value="gu">Gujarati</option>
+                                                <option value="ta">Tamil</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-volume-up me-2"></i>Generate Speech
+                                        </button>
+                                    </form>
+                                    <div id="ttsResult" class="mt-3" style="display: none;">
+                                        <audio controls class="w-100">
+                                            <source id="audioSource" src="" type="audio/mpeg">
+                                            Your browser does not support the audio element.
+                                        </audio>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Reading Assessment</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="readingForm">
+                                        <div class="mb-3">
+                                            <label for="expectedText" class="form-label">Expected Text</label>
+                                            <textarea class="form-control" id="expectedText" rows="2"
+                                                placeholder="Text that student should read"></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="audioFile" class="form-label">Student Recording</label>
+                                            <input type="file" class="form-control" id="audioFile" accept="audio/*">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-chart-line me-2"></i>Assess Reading
+                                        </button>
+                                    </form>
+                                    <div id="assessmentResult" class="mt-3" style="display: none;">
+                                        <div class="alert alert-success">
+                                            <h6>Assessment Results:</h6>
+                                            <p><strong>Overall Score:</strong> <span id="overallScore"></span>/100</p>
+                                            <p><strong>Feedback:</strong> <span id="feedback"></span></p>
+                                            <p><strong>Suggestions:</strong></p>
+                                            <ul id="suggestions"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Games Section -->
+        <div id="educational-games" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-gamepad me-2"></i>Educational Games</h4>
+                </div>
+                <div class="card-body">
+                    <form id="gameForm">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="gameType" class="form-label">Game Type</label>
+                                    <select class="form-select" id="gameType">
+                                        <option value="quiz">Quiz Game</option>
+                                        <option value="word_match">Word Matching</option>
+                                        <option value="math_puzzle">Math Puzzles</option>
+                                        <option value="memory_cards">Memory Cards</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="gameSubject" class="form-label">Subject</label>
+                                    <select class="form-select" id="gameSubject">
+                                        <option value="mathematics">Mathematics</option>
+                                        <option value="science">Science</option>
+                                        <option value="language">Language</option>
+                                        <option value="social_studies">Social Studies</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="gameTopic" class="form-label">Topic</label>
+                                    <input type="text" class="form-control" id="gameTopic"
+                                        placeholder="e.g., Addition, Plants, Grammar">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="gameGrade" class="form-label">Grade Level</label>
+                                    <select class="form-select" id="gameGrade">
+                                        <option value="1">Grade 1</option>
+                                        <option value="2">Grade 2</option>
+                                        <option value="3">Grade 3</option>
+                                        <option value="4">Grade 4</option>
+                                        <option value="5">Grade 5</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="gameLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="gameLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="numQuestions" class="form-label">Number of Questions</label>
+                                    <select class="form-select" id="numQuestions">
+                                        <option value="5">5 Questions</option>
+                                        <option value="10" selected>10 Questions</option>
+                                        <option value="15">15 Questions</option>
+                                        <option value="20">20 Questions</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-play me-2"></i>Generate Game
+                        </button>
+                    </form>
+                    <div id="gameResult" class="mt-4" style="display: none;">
+                        <div class="alert alert-success">
+                            <h5 id="gameTitle"></h5>
+                            <p id="gameInstructions"></p>
+                            <div id="gameContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lesson Planner Section -->
+        <div id="lesson-planner" class="section-content" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-calendar-alt me-2"></i>Lesson Planner</h4>
+                </div>
+                <div class="card-body">
+                    <form id="lessonForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lessonSubject" class="form-label">Subject</label>
+                                    <select class="form-select" id="lessonSubject">
+                                        <option value="mathematics">Mathematics</option>
+                                        <option value="science">Science</option>
+                                        <option value="language">Language</option>
+                                        <option value="social_studies">Social Studies</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="lessonTopic" class="form-label">Topic</label>
+                                    <input type="text" class="form-control" id="lessonTopic"
+                                        placeholder="e.g., Fractions, Water Cycle, Grammar">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="lessonDuration" class="form-label">Duration (minutes)</label>
+                                    <select class="form-select" id="lessonDuration">
+                                        <option value="30">30 minutes</option>
+                                        <option value="45" selected>45 minutes</option>
+                                        <option value="60">60 minutes</option>
+                                        <option value="90">90 minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lessonGrades" class="form-label">Grade Levels</label>
+                                    <select class="form-select" id="lessonGrades" multiple>
+                                        <option value="1">Grade 1</option>
+                                        <option value="2">Grade 2</option>
+                                        <option value="3">Grade 3</option>
+                                        <option value="4">Grade 4</option>
+                                        <option value="5">Grade 5</option>
+                                    </select>
+                                    <div class="form-text">Hold Ctrl/Cmd to select multiple grades</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="lessonLanguage" class="form-label">Language</label>
+                                    <select class="form-select" id="lessonLanguage">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                        <option value="gu">Gujarati</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="teachingStyle" class="form-label">Teaching Style</label>
+                                    <select class="form-select" id="teachingStyle">
+                                        <option value="interactive" selected>Interactive</option>
+                                        <option value="traditional">Traditional</option>
+                                        <option value="inquiry_based">Inquiry-Based</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-calendar-plus me-2"></i>Generate Lesson Plan
+                        </button>
+                    </form>
+                    <div id="lessonResult" class="mt-4" style="display: none;">
+                        <div class="alert alert-info">
+                            <h5 id="lessonTitle"></h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Learning Objectives:</h6>
+                                    <ul id="lessonObjectives"></ul>
+                                    <h6>Activities:</h6>
+                                    <div id="lessonActivities"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Required Resources:</h6>
+                                    <ul id="lessonResources"></ul>
+                                    <h6>Assessment Methods:</h6>
+                                    <ul id="lessonAssessments"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
